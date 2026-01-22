@@ -1,1 +1,6 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/SpringappApplication.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Category.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Product.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/StockEntry.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/StockMovement.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Warehouse.java
