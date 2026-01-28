@@ -1,20 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: com.examly.springapp.SpringappApplicationTests
 -------------------------------------------------------------------------------
-Tests run: 79, Failures: 15, Errors: 5, Skipped: 0, Time elapsed: 5.018 s <<< FAILURE! -- in com.examly.springapp.SpringappApplicationTests
-com.examly.springapp.SpringappApplicationTests.Day6_test_CategoryController_Has_DeleteMapping -- Time elapsed: 0.006 s <<< FAILURE!
-org.opentest4j.AssertionFailedError: ❌ No @DeleteMapping method found in CategoryController ==> expected: <true> but was: <false>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
-	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at com.examly.springapp.SpringappApplicationTests.Day6_test_CategoryController_Has_DeleteMapping(SpringappApplicationTests.java:478)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-
-com.examly.springapp.SpringappApplicationTests.Day6_testGetAllCategories_StatusNoCotent -- Time elapsed: 0.141 s <<< FAILURE!
+Tests run: 79, Failures: 14, Errors: 5, Skipped: 0, Time elapsed: 4.768 s <<< FAILURE! -- in com.examly.springapp.SpringappApplicationTests
+com.examly.springapp.SpringappApplicationTests.Day6_testGetAllCategories_StatusNoCotent -- Time elapsed: 0.144 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<204> but was:<200>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -25,7 +13,7 @@ java.lang.AssertionError: Status expected:<204> but was:<200>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day10_testAddProduct -- Time elapsed: 0.007 s <<< ERROR!
+com.examly.springapp.SpringappApplicationTests.Day10_testAddProduct -- Time elapsed: 0.006 s <<< ERROR!
 jakarta.servlet.ServletException: Request processing failed: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.service.ProductService.create(com.examly.springapp.model.Product)" because "this.serpro" is null
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1022)
 	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
@@ -69,7 +57,7 @@ Caused by: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.s
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
 	... 24 more
 
-com.examly.springapp.SpringappApplicationTests.Day10_testGetAllProducts -- Time elapsed: 0.006 s <<< ERROR!
+com.examly.springapp.SpringappApplicationTests.Day10_testGetAllProducts -- Time elapsed: 0.004 s <<< ERROR!
 jakarta.servlet.ServletException: Request processing failed: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.service.ProductService.retrieveAll()" because "this.serpro" is null
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1022)
 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
@@ -113,7 +101,7 @@ Caused by: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.s
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
 	... 24 more
 
-com.examly.springapp.SpringappApplicationTests.Day10_testGetProductById -- Time elapsed: 0.006 s <<< ERROR!
+com.examly.springapp.SpringappApplicationTests.Day10_testGetProductById -- Time elapsed: 0.003 s <<< ERROR!
 jakarta.servlet.ServletException: Request processing failed: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.service.ProductService.getbyid(long)" because "this.serpro" is null
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1022)
 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
@@ -157,7 +145,7 @@ Caused by: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.s
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
 	... 24 more
 
-com.examly.springapp.SpringappApplicationTests.Day10_testUpdateProduct -- Time elapsed: 0.008 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day10_testUpdateProduct -- Time elapsed: 0.006 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<405>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -168,7 +156,7 @@ java.lang.AssertionError: Status expected:<200> but was:<405>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day10_testAddWarehouse -- Time elapsed: 0.008 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day10_testAddWarehouse -- Time elapsed: 0.009 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<201> but was:<404>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -190,7 +178,7 @@ java.lang.AssertionError: Status expected:<200> but was:<404>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day10_testGetWarehouseById -- Time elapsed: 0.005 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day10_testGetWarehouseById -- Time elapsed: 0.004 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -201,7 +189,7 @@ java.lang.AssertionError: Status expected:<200> but was:<404>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day10_testUpdateWarehouse -- Time elapsed: 0.006 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day10_testUpdateWarehouse -- Time elapsed: 0.004 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -212,7 +200,7 @@ java.lang.AssertionError: Status expected:<200> but was:<404>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day11_testGetWarehousesByLocation -- Time elapsed: 0.006 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day11_testGetWarehousesByLocation -- Time elapsed: 0.004 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -223,7 +211,7 @@ java.lang.AssertionError: Status expected:<200> but was:<404>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetProductsBycategoryName -- Time elapsed: 0.005 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetProductsBycategoryName -- Time elapsed: 0.004 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<405>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -234,7 +222,7 @@ java.lang.AssertionError: Status expected:<200> but was:<405>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetWarehouseByLocationAndName -- Time elapsed: 0.006 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetWarehouseByLocationAndName -- Time elapsed: 0.005 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
@@ -256,7 +244,7 @@ java.lang.AssertionError: Status expected:<204> but was:<404>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetProductByName -- Time elapsed: 0.008 s <<< ERROR!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetProductByName -- Time elapsed: 0.025 s <<< ERROR!
 jakarta.servlet.ServletException: Request processing failed: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.service.ProductService.getbynames(String)" because "this.serpro" is null
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1022)
 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
@@ -344,7 +332,7 @@ Caused by: java.lang.NullPointerException: Cannot invoke "com.examly.springapp.s
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
 	... 24 more
 
-com.examly.springapp.SpringappApplicationTests.Day13_test_execption_Directory_Exists -- Time elapsed: 0.002 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day13_test_execption_Directory_Exists -- Time elapsed: 0.003 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -357,7 +345,7 @@ org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day13_test_GloabalEception_File_Exists -- Time elapsed: 0.003 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day13_test_GloabalEception_File_Exists -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -383,7 +371,7 @@ org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists -- Time elapsed: 0.002 s <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists -- Time elapsed: 0.001 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)

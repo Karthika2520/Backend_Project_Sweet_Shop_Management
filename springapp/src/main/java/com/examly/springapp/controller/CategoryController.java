@@ -90,6 +90,20 @@ public class CategoryController
         } 
 
     }
+    @DeleteMapping("/categories/{categoryId}")
+    public ResponseEntity<Category> deletion(@PathVariable long categoryId)
+    {
+        Category res=sercat.delete(categoryId);
+        if(res==null)
+        {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        else
+        {
+            return new ResponseEntity<>(res,HttpStatus.OK);
+        } 
+
+    }
 
 
 }

@@ -41,5 +41,13 @@ public class CategoryService
         Pageable p=PageRequest.of(page, size);
         return repocat.findAll(p);
     }
+    public Category delete(long categoryId)
+    {
+        Category cat=repocat.findById(categoryId).orElse(null);
+        repocat.delete(cat);
+        return cat;
+
+        
+    }
     
 }
