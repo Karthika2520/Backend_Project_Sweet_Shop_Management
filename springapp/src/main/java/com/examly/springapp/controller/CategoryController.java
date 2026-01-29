@@ -39,10 +39,10 @@ public class CategoryController
     public ResponseEntity<List<Category>> retrieve()
     {
         List<Category> res=sercat.retrieveAll();
-        if(res==null)
+        if(res==null||res.isEmpty())
         {
-            // return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-            return ResponseEntity.noContent().build();
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+            // return ResponseEntity.noContent().build();
         }
         else{
             return ResponseEntity.ok(res);
