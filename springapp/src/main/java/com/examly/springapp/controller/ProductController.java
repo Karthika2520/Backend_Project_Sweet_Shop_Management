@@ -1,5 +1,6 @@
 package com.examly.springapp.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +19,7 @@ import com.examly.springapp.service.ProductService;
 @RequestMapping("/api")
 public class ProductController 
 {
-
+     @Autowired
      ProductService serpro;
     @PostMapping("/products")
     public ResponseEntity<Product> creation(@RequestBody Product pro)
@@ -29,7 +30,7 @@ public class ProductController
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
         else{
-            return new ResponseEntity<>(HttpStatus.CREATED);
+            return new ResponseEntity<>(res,HttpStatus.CREATED);
         }
         
     }
@@ -59,10 +60,10 @@ public class ProductController
             return new ResponseEntity<>(res,HttpStatus.OK);
         } 
     }
-    @PutMapping("/products/{productId}/{categoryId}")
-    public ResponseEntity<Product> updation(@PathVariable long productId,@RequestBody Product cat,@PathVariable long categoryId)
+    @PutMapping("/products/{productId}")
+    public ResponseEntity<Product> updation(@PathVariable long productId,@RequestBody Product cat)
     {
-        Product res=serpro.updatebyid(productId,cat,categoryId);
+        Product res=serpro.updatebyid(productId,cat);
         if(res==null)
         {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -77,6 +78,20 @@ public class ProductController
     public ResponseEntity<List<Product>> getbyname(@PathVariable String productName)
     {
         List<Product> res=serpro.getbynames(productName);
+        if(res==null)
+        {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        else
+        {
+            return new ResponseEntity<>(res,HttpStatus.OK);
+        } 
+
+    }
+    @GetMapping("/products/category/{categoryName}")
+    public ResponseEntity<List<Product>> getzz(@PathVariable String categoryName)
+    {
+        List<Product> res=serpro.getbycategoryName(categoryName);
         if(res==null)
         {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

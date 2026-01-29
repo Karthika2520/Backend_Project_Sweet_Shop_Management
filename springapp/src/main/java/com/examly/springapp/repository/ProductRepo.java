@@ -11,6 +11,5 @@ import com.examly.springapp.model.Product;
 public interface ProductRepo extends JpaRepository<Product,Long>
  {
     public List<Product> findByProductName(String productName);
-
-    
+    public List<Product> findByCategoryCategoryName(String categoryName);
 } 

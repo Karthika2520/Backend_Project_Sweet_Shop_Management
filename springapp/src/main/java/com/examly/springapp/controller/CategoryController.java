@@ -42,7 +42,7 @@ public class CategoryController
         if(res==null||res.isEmpty())
         {
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-            // return ResponseEntity.noContent().build();
+            
         }
         else{
             return ResponseEntity.ok(res);

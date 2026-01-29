@@ -6,11 +6,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-import com.examly.springapp.model.Category;
 import com.examly.springapp.model.Warehouse;
 import com.examly.springapp.service.WarehouseService;
 
@@ -20,7 +20,7 @@ public class WarehouseController
 {
     @Autowired
     WarehouseService serwar;
-    @PostMapping("/warhouses")
+    @PostMapping("/warehouses")
     public ResponseEntity<Warehouse> creation(@RequestBody Warehouse c)
     {
         Warehouse res=serwar.create(c);
@@ -33,7 +33,7 @@ public class WarehouseController
         }
 
     }
-     @GetMapping("/warhouses")
+     @GetMapping("/warehouses")
     public ResponseEntity<List<Warehouse>> retrieve()
     {
         List<Warehouse> res=serwar.retrieveAll();
@@ -46,7 +46,7 @@ public class WarehouseController
             return ResponseEntity.ok(res);
         }  
     }
-     @GetMapping("/warhouses/{warhouseId}")
+     @GetMapping("/warehouses/{warhouseId}")
     public ResponseEntity<Warehouse> getbyId(@PathVariable long warhouseId)
     {
         Warehouse res=serwar.getbyid(warhouseId);
@@ -58,6 +58,36 @@ public class WarehouseController
         {
             return new ResponseEntity<>(res,HttpStatus.OK);
         } 
+    }
+
+    @PutMapping("/warehouses/{warehouseId}")
+    public ResponseEntity<Warehouse> updatebyid(@PathVariable long warehouseId,@RequestBody Warehouse war)
+    {
+        Warehouse res=serwar.updating(warehouseId,war);
+        if(res==null)
+        {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        else
+        {
+            return new ResponseEntity<>(res,HttpStatus.OK);
+        } 
+
+
+    }
+    @GetMapping("/warehouses/location/{location}")
+    public ResponseEntity<List<Warehouse>> getby(@PathVariable String location)
+    {
+       List<Warehouse> res=serwar.getbylocation(location);
+        if(res==null)
+        {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        else
+        {
+            return new ResponseEntity<>(res,HttpStatus.OK);
+        } 
+
     }
     
 

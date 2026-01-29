@@ -23,5 +23,27 @@ public class WarehouseService
     {
         return repowar.findById(id).orElse(null);
     }
+
+
+    public Warehouse updating(long warehouseId,Warehouse war)
+    {
+        Warehouse w=repowar.findById(warehouseId).orElse(null);
+        if(w==null)
+        {
+            return null;
+        }
+        w.setName(war.getName());
+        w.setLocation(war.getLocation());
+        return repowar.save(w);
+
+    }
+
+    public List<Warehouse> getbylocation(String location)
+    {
+        return repowar.findByLocationIgnoreCase(location);
+        
+
+    }
     
 }
+

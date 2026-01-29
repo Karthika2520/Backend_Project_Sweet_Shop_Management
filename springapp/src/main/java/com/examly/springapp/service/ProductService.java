@@ -19,29 +19,41 @@ public class ProductService
    {
     return repopro.save(p);
    }
+
+
    public List<Product> retrieveAll()
    {
     return repopro.findAll();
 
    }
+
+
    public Product getbyid(long id)
    {
     return repopro.findById(id).orElse(null);
    }
-   public Product updatebyid(long id,Product pro,long catid)
+
+
+   public Product updatebyid(long id,Product pro)
    {
     Product p=repopro.findById(id).orElse(null);
+    if(p==null){
+    return null;
+    }
    p.setProductName(pro.getProductName());
     p.setDescription(pro.getDescription());
-    Category cat=repocat.findById(catid).orElse(null);
-    p.setCategory(cat);
     return repopro.save(p);
+   
     
 
    }
    public List<Product> getbynames(String productName)
    {
      return repopro.findByProductName(productName);
+   }
+   public List<Product> getbycategoryName(String categoryName)
+   {
+    return repopro.findByCategoryCategoryName(categoryName);
    }
     
 }
